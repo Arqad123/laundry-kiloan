@@ -5,6 +5,7 @@ const menu = require('./data/menu.json');
 const { simpan, daftar, ambil, BUCKET } = require('./libs/storage');
 
 const app = express();
+require('./lib/auth')(app, { brand: 'Laundry Bersih Kilat', warna: '#0369a1', slogan: 'Cucian diproses maksimal 2 hari, ekspres 6 jam.', loginBg: '', aksi: {'/simpan':'Menyimpan transaksi'} });
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(__dirname + '/public'));
 const PORT = process.env.PORT || 3002;
@@ -18,7 +19,7 @@ function halaman(isi, aktif, pesan = '') {
   <title>Laundry Bersih Kilat</title><link rel="stylesheet" href="/style.css"></head><body>
   <div class="bar"><div><b>Laundry Bersih Kilat</b> &middot; Kasir order <code>${esc(REPLIKA)}</code></div>
   <nav><a href="/" class="${aktif === 'baru' ? 'on' : ''}">Order baru</a><a href="/riwayat" class="${aktif === 'riwayat' ? 'on' : ''}">Riwayat</a></nav></div>
-  ${pesan}${isi}</body></html>`;
+  ${aktif === 'baru' ? `<section class="hero"><div class="hin"><div><h2>Bersih, Wangi, Tepat Waktu</h2><p>Cucian diproses maksimal 2 hari, ekspres 6 jam.</p><div class="chips"><span>3 cabang</span><span>Antar-jemput gratis 3 km</span><span>Buka 07.00&ndash;21.00</span></div></div><svg viewBox="0 0 150 150"><path d="M50 20l25 12 25-12 40 25-15 25-15-8v70H40V62l-15 8-15-25z"/></svg></div></section>` : ''}${pesan}${isi}</body></html>`;
 }
 
 app.get('/', (req, res) => {
