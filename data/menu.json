@@ -1,0 +1,42 @@
+[
+  {
+    "kode": "K1",
+    "nama": "Cuci kering /kg",
+    "harga": 6000
+  },
+  {
+    "kode": "K2",
+    "nama": "Cuci setrika /kg",
+    "harga": 8000
+  },
+  {
+    "kode": "K3",
+    "nama": "Setrika saja /kg",
+    "harga": 5000
+  },
+  {
+    "kode": "X1",
+    "nama": "Ekspres 6 jam /kg",
+    "harga": 12000
+  },
+  {
+    "kode": "B1",
+    "nama": "Bed cover",
+    "harga": 25000
+  },
+  {
+    "kode": "B2",
+    "nama": "Selimut",
+    "harga": 15000
+  },
+  {
+    "kode": "B3",
+    "nama": "Jas",
+    "harga": 20000
+  },
+  {
+    "kode": "B4",
+    "nama": "Sepatu",
+    "harga": 30000
+  }
+]
